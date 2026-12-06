@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One Caribbean We Outside | Outdoor weather for the Caribbean</title>
-<meta name="description" content="One Caribbean We Outside: friendly outdoor weather for the Caribbean. The best times to run, ride or swim in Jamaica, the Cayman Islands, Barbados, Trinidad and Grenada, plus marine forecasts for Jamaica.">
+<meta name="description" content="Free Caribbean outdoor weather: your best time to run, ride or swim in Jamaica, Cayman, Barbados, Trinidad and Grenada, plus marine forecasts for Jamaica.">
 <meta name="theme-color" content="#0d3550">
 <link rel="preload" as="image" href="hero.jpg" imagesrcset="hero-1000.jpg 1000w, hero.jpg 2000w" imagesizes="100vw">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -12,11 +12,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :root{
   --sea:#0b2a3c;--sea-2:#12405a;--teal:#0e9aa7;--teal-soft:#e3f5f6;--orange:#fc4c02;--orange-2:#ff7a33;--orange-soft:#fff1ea;
-  --ink:#1d2730;--ink-2:#45525e;--muted:#6b7884;--line:#e3e8ec;--bg:#f5f7f8;--card:#fff;
+  --ink:#1d2730;--ink-2:#45525e;--muted:#56636e;--line:#e3e8ec;--bg:#f5f7f8;--card:#fff;
   --go:#1f9d55;--go-soft:#e7f6ee;--caution:#e08a00;--caution-soft:#fff4e0;--avoid:#d63b2f;--avoid-soft:#fdebea;
   --radius:20px;--shadow:0 1px 2px rgba(10,30,45,.06),0 10px 28px rgba(10,30,45,.08);
 }
@@ -160,12 +162,14 @@ main{position:relative;z-index:2}
 }
 @media(max-width:520px){.nav{display:none}}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.islands:empty{min-height:560px}
+.pill.go{background:#187a42}.pill.caution{color:#242428}
 </style>
 <link rel="canonical" href="https://islandsoutside.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Caribbean We Outside">
 <meta property="og:title" content="One Caribbean We Outside: outdoor weather for the Caribbean">
-<meta property="og:description" content="One Caribbean We Outside: friendly outdoor weather for the Caribbean. The best times to run, ride or swim in Jamaica, the Cayman Islands, Barbados, Trinidad and Grenada, plus marine forecasts for Jamaica.">
+<meta property="og:description" content="Free Caribbean outdoor weather: your best time to run, ride or swim in Jamaica, Cayman, Barbados, Trinidad and Grenada, plus marine forecasts for Jamaica.">
 <meta property="og:url" content="https://islandsoutside.com/">
 <meta property="og:image" content="https://islandsoutside.com/hero.jpg">
 <meta property="og:image:width" content="2000">
@@ -176,7 +180,7 @@ main{position:relative;z-index:2}
 </head>
 <body>
 <header class="hero">
-  <img class="hero-art" src="hero.jpg" srcset="hero-1000.jpg 1000w, hero.jpg 2000w" sizes="100vw" alt="A calm Caribbean bay with boats at anchor in front of a small green island, seen from the beach">
+  <img class="hero-art" fetchpriority="high" decoding="async" src="hero.jpg" srcset="hero-1000.jpg 1000w, hero.jpg 2000w" sizes="100vw" alt="A calm Caribbean bay with boats at anchor in front of a small green island, seen from the beach">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap top">
     <a class="brand" href="./" aria-label="One Caribbean We Outside home">
@@ -202,6 +206,7 @@ main{position:relative;z-index:2}
 
 <main class="wrap">
   <div class="newhere" id="newhere" role="note" hidden><span class="nh-ico" aria-hidden="true">?</span><div><p><b>New here?</b> Each island gets a score out of 10 for the next outdoor activity window (morning or evening).</p><div class="nh-scale"><span class="pill go">7–10 Go</span><span class="pill caution">5–6 Take care</span><span class="pill avoid">0–4 Skip it</span></div></div><details class="how"><summary>How the score works</summary><p>Each scoring window starts with a 10 and progressively loses points for heat, rain, thunderstorms, muggy heat, strong sun, gusts, wet roads and poor air quality. Humidity only counts with heat (80% from 28°C, 85% from 30°C), and humidity, dew point and heat stress share one penalty so they don't stack. Thunderstorms or dangerous heat cap it at 4. Separate notes will appear for people with asthma or heart conditions and will not change the overall score.</p></details><button type="button" id="newhere-ok">Got it</button></div>
+<script>try{if(localStorage.getItem('oc.newhere')!=='seen')document.getElementById('newhere').hidden=false}catch(e){}</script>
   <div class="section-title" id="islands">
     <h2>Today at a glance</h2>
     <p>The next outdoor window on each island, in its local time.</p>
@@ -278,7 +283,7 @@ main{position:relative;z-index:2}
     <article class="island" id="isle-${i.code}">
       <div class="flag" aria-hidden="true">${i.flag.map(c => Array.isArray(c) ? `<i style="background:${c[0]};flex:${c[1]}"></i>` : `<i style="background:${c}"></i>`).join('')}</div>
       <div class="island-body">
-        <div class="isle-head"><img class="isle-flag" src="flags/${i.code.toLowerCase()}.svg" alt="" aria-hidden="true"><h3>${esc(i.name)}</h3><span class="badge" id="bd-${i.code}" aria-hidden="true">–</span></div>
+        <div class="isle-head"><img class="isle-flag" src="flags/${i.code.toLowerCase()}.svg" alt="" aria-hidden="true" width="30" height="20"><h3>${esc(i.name)}</h3><span class="badge" id="bd-${i.code}" aria-hidden="true">–</span></div>
         <p class="glance" id="gl-${i.code}">Checking the forecast…</p>
         <p class="glance-sub" id="gs-${i.code}">&nbsp;</p>
         ${i.marine ? `<p class="alert" id="al-marine" hidden></p>` : ''}${i.code === 'JM' || i.code === 'TT' ? `<p class="alert" id="al-lightning-${i.code}" hidden></p>` : ''}
