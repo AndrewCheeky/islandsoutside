@@ -22,7 +22,7 @@ const localNow = tz => {
   const g = t => p.find(x => x.type === t).value;
   return {date: `${g('year')}-${g('month')}-${g('day')}`, hour: Number(g('hour')) % 24 + Number(g('minute')) / 60};
 };
-const sentence = s => { const a = String(s || '').trim().replace(/\.$/, ''); return a ? a.charAt(0).toLowerCase() + a.slice(1) : ''; };
+const sentence = s => { const a = String(s || '').trim().split(/\.\s/)[0].replace(/\.$/, ''); return a ? a.charAt(0).toLowerCase() + a.slice(1) : ''; };
 
 const html = await readFile('index.html', 'utf8');
 // The island list (names, flags, which cards carry alert lines) comes from the page itself, so the two never drift.
