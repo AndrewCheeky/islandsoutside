@@ -123,6 +123,11 @@ main{position:relative;z-index:2}
 .newhere .how[open] summary::before{content:"\2212"}
 .newhere .how summary:focus-visible{outline:3px solid var(--orange-2);outline-offset:3px;border-radius:6px}
 .newhere .how p{margin:4px 0 6px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.directory{margin:26px 0 10px}.directory h2{margin:0 0 10px}
+.dir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.dir-grid h3{margin:0 0 4px;font-size:17px}.dir-grid h3 a{color:inherit}
+.dir-grid p{margin:0 0 4px;color:var(--ink-2);font-size:14.5px;line-height:1.6}.dir-grid p a{color:inherit}
+@media (max-width:720px){.dir-grid{grid-template-columns:1fr}}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 10px}
 .about h3{margin:0 0 4px;font-size:18px}
 .about p{margin:0;color:var(--ink-2);font-size:14.5px}
@@ -217,6 +222,17 @@ main{position:relative;z-index:2}
     <div><h3>Made for the islands</h3><p>Heat, humidity, Saharan dust, squalls and sea breezes, scored the way they feel here.</p></div>
     <div><h3>Plain answers</h3><p>Go, Take care or Skip it, with the reasons shown. No account, no app to install.</p></div>
     <div><h3>Growing</h3><p>Jamaica, the Cayman Islands, Barbados, Trinidad and Grenada so far. More Caribbean islands will follow.</p></div>
+  </section>
+  <section class="directory" aria-labelledby="dir-h">
+    <h2 id="dir-h">Forecasts by island</h2>
+    <div class="dir-grid">
+      <div><h3><a href="https://active.islandsoutside.com/">Jamaica</a></h3><p>Run, ride and swim: <a href="https://active.islandsoutside.com/places/cherry-gardens/">Cherry Gardens</a> · <a href="https://active.islandsoutside.com/places/kingston/">Kingston</a> · <a href="https://active.islandsoutside.com/places/uwi-mona/">UWI Mona</a> · <a href="https://active.islandsoutside.com/places/palisadoes/">Palisadoes</a> · <a href="https://active.islandsoutside.com/places/hellshire-beach/">Hellshire Beach</a> · <a href="https://active.islandsoutside.com/places/fort-clarence/">Fort Clarence</a> · <a href="https://active.islandsoutside.com/places/national-aquatic-centre/">National Aquatic Centre</a></p>
+        <p>On the water: <a href="https://marine.islandsoutside.com/">Marine Weather Jamaica, fishing bank forecasts</a> · <a href="https://active.islandsoutside.com/events/">Jamaica races and events</a></p></div>
+      <div><h3><a href="https://active.islandsoutside.com/cayman/">Cayman Islands</a></h3><p><a href="https://active.islandsoutside.com/places/george-town/">George Town</a> · <a href="https://active.islandsoutside.com/places/governor-s-beach/">Governor's Beach</a> · <a href="https://active.islandsoutside.com/cayman/events/">Cayman events</a></p></div>
+      <div><h3><a href="https://active.islandsoutside.com/barbados/">Barbados</a></h3><p><a href="https://active.islandsoutside.com/places/bridgetown/">Bridgetown</a> · <a href="https://active.islandsoutside.com/places/carlisle-bay/">Carlisle Bay</a></p></div>
+      <div><h3><a href="https://active.islandsoutside.com/trinidad/">Trinidad and Tobago</a></h3><p><a href="https://active.islandsoutside.com/places/queen-s-park-savannah/">Queen's Park Savannah</a> · <a href="https://active.islandsoutside.com/places/maracas-bay/">Maracas Bay</a></p></div>
+      <div><h3><a href="https://active.islandsoutside.com/grenada/">Grenada</a></h3><p><a href="https://active.islandsoutside.com/places/st-george-s/">St George's</a> · <a href="https://active.islandsoutside.com/places/grand-anse-beach/">Grand Anse Beach</a></p></div>
+    </div>
   </section>
 </main>
 
