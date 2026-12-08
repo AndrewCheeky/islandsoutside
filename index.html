@@ -81,6 +81,9 @@ main{position:relative;z-index:2}
 .glance{margin:4px 0 0;font-family:"Inter",system-ui,sans-serif;font-size:21px;line-height:1.2;font-weight:600}
 .island.go .glance{color:#13693a}.island.caution .glance{color:#8a5400}.island.avoid .glance{color:#9a2018}
 .glance-sub{margin:0;color:var(--muted);font-size:14px}
+.island .words{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.isle-links{margin:2px 0 0;font-size:14.5px;font-weight:700}.isle-links a{text-decoration:none;display:inline-block;padding:4px 0}
+.glance-when{margin:10px 0 0;color:var(--muted);font-size:13px}.glance-when:empty{display:none}
 .alert{margin:6px 0 0;font-size:14px;font-weight:700;color:#9a2018;display:flex;gap:6px;align-items:center}
 .alert.caution{color:#8a5400}
 .island h3{margin:0;font-size:24px;line-height:1.1;display:flex;align-items:center;gap:10px}
@@ -216,7 +219,8 @@ main{position:relative;z-index:2}
     <h2>Today at a glance</h2>
     <p>The next outdoor window on each island, in its local time.</p>
   </div>
-  <div class="islands" id="island-list"></div>
+  <div class="islands" id="island-list"><!--GLANCE--><!--/GLANCE--></div>
+  <p class="glance-when" id="glance-when"></p>
 
   <section class="about" aria-label="About">
     <div><h3>Made for the islands</h3><p>Heat, humidity, Saharan dust, squalls and sea breezes, scored the way they feel here.</p></div>
@@ -293,9 +297,10 @@ main{position:relative;z-index:2}
     document.getElementById('newhere-ok').addEventListener('click', () => { try { localStorage.setItem('oc.newhere', 'seen'); } catch {} tip.hidden = true; });
   })();
 
-  // At-a-glance tiles (no links): one friendly line per island for the next window.
+  // At-a-glance tiles: one friendly line per island for the next window. The cards are normally already in the page
+  // (written by scripts/glance.mjs, with the forecast in words for search engines); build them only if they're missing.
   const list = document.getElementById('island-list');
-  list.innerHTML = ISLANDS.map(i => `
+  if (!document.getElementById('isle-JM')) list.innerHTML = ISLANDS.map(i => `
     <article class="island" id="isle-${i.code}">
       <div class="flag" aria-hidden="true">${i.flag.map(c => Array.isArray(c) ? `<i style="background:${c[0]};flex:${c[1]}"></i>` : `<i style="background:${c}"></i>`).join('')}</div>
       <div class="island-body">

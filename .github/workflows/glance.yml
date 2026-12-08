@@ -1,0 +1,30 @@
+name: Today at a glance (write the forecast into the home page)
+# Every 3 hours: reads the Active site's forecast files and writes the island cards into index.html as plain text,
+# so search engines read real forecast words. Commits only when the text changed; the push republishes the site.
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: glance
+  cancel-in-progress: false
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Write the cards
+        run: node scripts/glance.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Today at a glance: forecast update"
+          git push
