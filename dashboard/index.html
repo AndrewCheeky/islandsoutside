@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Dashboard</title>
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<style>
+body{margin:0;background:#f5f7f8;color:#1f252b;font:14px/1.5 Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button,.btn{border:0;border-radius:999px;padding:10px 14px;min-height:44px;font:700 14px Arial,sans-serif;background:#e3e8ec;color:#1f252b;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#1f252b;color:#fff}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(10,30,45,.06),0 8px 22px rgba(10,30,45,.07);padding:14px 16px}
+.meta{color:#5b6570;margin:0 0 6px}
+#report h3{margin:18px 0 6px;font-size:16px}
+#report .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.muted{color:#8a939c;font-size:12px}
+form{display:grid;gap:10px;max-width:420px}
+label{font-weight:700}
+input{font:16px Arial,sans-serif;padding:10px 12px;border:1px solid #c9d1d7;border-radius:10px}
+.err{color:#9a2018;font-weight:700}
+a{color:#0b6f78}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>One Caribbean We Outside – dashboard</h1>
+
+  <div id="login" class="card" hidden>
+    <form id="keyform">
+      <label for="key">Dashboard key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <p class="muted" style="margin:0">From the Apps Script log after running <b>setupDashboardKey</b>. It is kept only in this browser.</p>
+      <button class="btn" type="submit" style="background:#1f252b;color:#fff">Open dashboard</button>
+      <p id="keyerr" class="err" hidden>That key didn't work.</p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="tabs" role="group" aria-label="Period">
+      <button type="button" data-days="0" aria-pressed="true">Today</button>
+      <button type="button" data-days="7" aria-pressed="false">Last 7 days</button>
+      <button type="button" data-days="28" aria-pressed="false">Last 28 days</button>
+      <button type="button" id="refresh" aria-label="Refresh">↻ Refresh</button>
+    </div>
+    <div class="card">
+      <p class="meta" id="meta">Loading…</p>
+      <div id="report" aria-live="polite"></div>
+    </div>
+    <p class="muted">Live from Cloudflare Web Analytics and the tally sheet, today's counts included. Refreshes every 15 minutes while open. <a href="#" id="forget">Forget the key on this device</a></p>
+  </div>
+</div>
+<script>
+(() => {
+  'use strict';
+  // The Wx-Exercise5day Apps Script (the same address the sites already use for counts).
+  const API = 'https://script.google.com/macros/s/AKfycbyFY483SYd2P772OZbtMiMTD6CUUuTwLFsJBm2GLxmxmZk2uBm9oUr2N2emOf41L1_CTw/exec';
+  const K = 'oc.dashKey';
+  const $ = id => document.getElementById(id);
+  const store = {get: () => { try { return localStorage.getItem(K) || ''; } catch { return ''; } },
+    set: v => { try { localStorage.setItem(K, v); } catch {} }, del: () => { try { localStorage.removeItem(K); } catch {} }};
+  let key = store.get(), days = 0, busy = false;
+
+  const showLogin = bad => { $('dash').hidden = true; $('login').hidden = false; $('keyerr').hidden = !bad; $('key').focus(); };
+  async function load() {
+    if (busy) return; busy = true;
+    $('meta').textContent = 'Loading…';
+    try {
+      // POST with a plain-text body: the key never goes in a web address, and no extra CORS request is needed.
+      const r = await fetch(API, {method: 'POST', body: JSON.stringify({action: 'dashboard', key, days})});
+      const d = await r.json();
+      if (!d.ok && d.error === 'key') { store.del(); key = ''; showLogin(true); return; }
+      if (!d.ok) throw Error(d.error || 'No data');
+      $('login').hidden = true; $('dash').hidden = false;
+      $('meta').textContent = `${d.range} · as of ${d.asOf} Jamaica time`;
+      // The report is built by your own script, with every value escaped there.
+      $('report').innerHTML = d.html.replace(/<table/g, '<div class="scroll"><table').replace(/<\/table>/g, '</table></div>');
+    } catch (e) {
+      $('login').hidden = true; $('dash').hidden = false;
+      $('meta').textContent = 'Could not load the report: ' + e.message + '. Check that the script has been redeployed with doPost.';
+    } finally { busy = false; }
+  }
+  $('keyform').addEventListener('submit', ev => { ev.preventDefault(); key = $('key').value.trim(); $('key').value = ''; store.set(key); load(); });
+  document.querySelectorAll('[data-days]').forEach(b => b.addEventListener('click', () => {
+    days = Number(b.dataset.days);
+    document.querySelectorAll('[data-days]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    load();
+  }));
+  $('refresh').addEventListener('click', load);
+  $('forget').addEventListener('click', ev => { ev.preventDefault(); store.del(); key = ''; showLogin(false); });
+  setInterval(() => { if (key && document.visibilityState === 'visible') load(); }, 15 * 60 * 1000);
+  if (key) { $('dash').hidden = false; load(); } else showLogin(false);
+})();
+</script>
+</body>
+</html>
