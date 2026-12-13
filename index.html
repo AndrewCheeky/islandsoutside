@@ -353,6 +353,7 @@ main{position:relative;z-index:2}
     document.getElementById('newhere-ok').addEventListener('click', () => { try { localStorage.setItem('oc.newhere', 'seen'); } catch {} tip.hidden = true; });
   })();
 
+  // (The fallback cards have no flag picture: a src address written inside this script looked like a broken link to crawlers.)
   // At-a-glance tiles: one friendly line per island for the next window. The cards are normally already in the page
   // (written by scripts/glance.mjs, with the forecast in words for search engines); build them only if they're missing.
   const list = document.getElementById('island-list');
@@ -360,7 +361,7 @@ main{position:relative;z-index:2}
     <article class="island" id="isle-${i.code}">
       <div class="flag" aria-hidden="true">${i.flag.map(c => Array.isArray(c) ? `<i style="background:${c[0]};flex:${c[1]}"></i>` : `<i style="background:${c}"></i>`).join('')}</div>
       <div class="island-body">
-        <div class="isle-head"><img class="isle-flag" src="flags/${i.code.toLowerCase()}.svg" alt="" aria-hidden="true" width="30" height="20"><h3>${esc(i.name)}</h3><span class="badge" id="bd-${i.code}" aria-hidden="true">–</span></div>
+        <div class="isle-head"><h3>${esc(i.name)}</h3><span class="badge" id="bd-${i.code}" aria-hidden="true">–</span></div>
         <p class="glance" id="gl-${i.code}">Checking the forecast…</p>
         <p class="glance-sub" id="gs-${i.code}">&nbsp;</p>
         ${i.marine ? `<p class="alert" id="al-marine" hidden></p>` : ''}${i.code === 'JM' || i.code === 'TT' ? `<p class="alert" id="al-lightning-${i.code}" hidden></p>` : ''}
